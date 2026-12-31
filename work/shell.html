@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>VectorLab · 灵敏度校准台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23191c1e'/%3E%3Cpath d='M4 8h9l5 14L28 8h9L17 34z' fill='%23ccfa62'/%3E%3C/svg%3E">
+  <style>/*STYLES*/</style>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+    <symbol id="i-logo" viewBox="0 0 36 32"><path fill="currentColor" stroke="none" d="M0 4h8l5.7 14.8L24.8 4H34L12 32z"/><path fill="currentColor" stroke="none" d="M13.2 4h7.1l-5 6.6z"/></symbol>
+    <symbol id="i-aim" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/><circle cx="12" cy="12" r="1.5"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m3 8 9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 5v5h5M3.8 10a8.3 8.3 0 1 1 1.6 7.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 3 4.5V19c3-.5 6-.5 9 1 3-1.5 6-1.5 9-1V4.5c-3-.5-6-.5-9 1.5Zm0 0v13"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-mouse" viewBox="0 0 24 24"><rect x="5.5" y="2" width="13" height="20" rx="6.5"/><path d="M12 5v4"/></symbol>
+    <symbol id="i-slider" viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h11m4 0h3"/><circle cx="10" cy="7" r="2"/><circle cx="16" cy="17" r="2"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-smallright" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 4.2 2c-1.2.8-1.7 1.2-1.7 2.5m0 3h.01"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+    <symbol id="i-terrain" viewBox="0 0 24 24"><path d="m2 18 6-10 4 6 3-9 7 13zM12 14l3 4"/></symbol>
+    <symbol id="i-build" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5zm-9 5v10l9 5 9-5V7m-9 5v10"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m3 13 9-7 9 7M3 18l9-7 9 7"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M2 13h5l3-8 4 14 3-8 2 2h3"/></symbol>
+    <symbol id="i-track" viewBox="0 0 24 24"><path d="M2 17c4.5 0 4-12 10-12 5.5 0 4 12 10 12" stroke-dasharray="2.4 3"/><circle cx="15" cy="8" r="2.5" fill="currentColor"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="i-arrowback" viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 3v17h17M8 15v-4m5 4V6m5 9v-7"/></symbol>
+    <symbol id="i-ruler" viewBox="0 0 24 24"><path d="m3 16 13-13 5 5L8 21zm5-5 2 2m1-5 2 2m1-5 2 2"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M9 21h6m-3-3v3"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12m-17-12h.01M4 12h.01M4 18h.01"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3.5"/></symbol>
+  </defs></svg>
+  <a class="skip" href="#main">跳到主要内容</a>
+  <header class="topbar"><div class="top-inner">
+    <button type="button" class="brand" data-nav="setup" aria-label="VectorLab 灵敏度校准台">
+      <svg class="brand-icon" aria-hidden="true"><use href="#i-logo"/></svg>
+      <span>VECTOR<i>LAB</i></span>
+    </button>
+    <nav aria-label="主导航">
+      <button class="nav-tab active" data-nav="setup"><i data-icon="aim"></i>校准台</button>
+      <button class="nav-tab" data-nav="library"><i data-icon="layers"></i>游戏参数</button>
+      <button class="nav-tab" data-nav="history"><i data-icon="history"></i>校准记录</button>
+    </nav>
+    <button class="guide-link" data-guide="method"><i data-icon="book"></i><span>使用指南</span></button>
+  </div></header>
+  <main id="main" class="container">
+    <section id="setup" class="page">
+      <div class="hero">
+        <div class="hero-image"></div><div class="hero-grid"></div><div class="hero-ruler"></div>
+        <div class="hero-content">
+          <div class="mode-label"><span class="live-dot"></span>PC 键鼠校准</div>
+          <h1>灵敏度校准台<span class="title-dot">.</span></h1>
+          <p>测一测你的反应与控鼠表现，找到适合自己的游戏灵敏度。</p>
+          <div class="hero-meta"><span><i data-icon="clock"></i>约 2 分钟</span><span><i data-icon="pulse"></i>3 项测试</span><span><i data-icon="layers"></i>3 款游戏</span></div>
+        </div>
+      </div>
+      <div class="setup-grid">
+        <form id="setup-form" class="panel setup-panel" novalidate>
+          <div class="panel-title"><span class="panel-icon lime"><i data-icon="slider"></i></span><h2>校准设置</h2></div>
+          <div class="field">
+            <div class="field-head"><label for="dpi">你的鼠标 DPI 是多少？</label><button type="button" class="quiet" data-guide="dpi"><i data-icon="help"></i>在哪里看</button></div>
+            <div class="number-wrap"><input type="number" id="dpi" min="50" max="100000" step="1" inputmode="numeric" placeholder="输入当前 DPI" required aria-describedby="dpi-error"><span>DPI</span></div>
+            <div class="quick-picks" role="group" aria-label="常用 DPI"><span>常用值</span>
+              <button type="button" data-dpi="400">400</button><button type="button" data-dpi="800">800</button><button type="button" data-dpi="1600">1600</button><button type="button" data-dpi="3200">3200</button>
+            </div>
+            <p class="error" id="dpi-error" role="alert" hidden></p>
+          </div>
+          <fieldset class="game-field"><legend>主要游戏</legend><div id="setup-games" class="game-options"></div>
+            <p class="field-note">主游戏决定起始测试档位。完成后可查看三款游戏的参数。</p>
+          </fieldset>
+          <div class="setup-view" id="setup-view">
+            <span id="pubg-view-label">PUBG 视角</span>
+            <div class="view-switch" role="group" aria-labelledby="pubg-view-label">
+              <button type="button" data-setup-view="tpp" aria-pressed="true">第三人称 TPP</button>
+              <button type="button" data-setup-view="fpp" aria-pressed="false">第一人称 FPP</button>
+            </div>
+          </div>
+          <div id="personal-entry" class="personal-entry">
+            <button type="button" class="secondary" id="personal-toggle" aria-pressed="false">使用我的 800 DPI 实战参数</button>
+            <p class="field-note">常规 56 · 垂直 1.50× · 肩射 52 · 红点、全息与各倍镜 50</p>
+          </div>
+          <details id="base-details" class="optional"><summary><i data-icon="ruler"></i>使用已有的转身距离<span>选填</span><i data-icon="down"></i></summary>
+            <label for="base">当前转一圈的鼠标移动距离</label><div class="number-wrap compact"><input id="base" type="number" min="8" max="120" step="0.1" placeholder="例如 36" aria-describedby="base-hint base-error"><span>cm/360°</span></div>
+            <p id="base-hint" class="field-note">训练场中从一个标记水平转回原处，量取鼠标移动的厘米数。</p>
+            <p id="base-error" class="error" role="alert" hidden></p>
+          </details>
+          <button class="primary start" type="submit"><span><i data-icon="play"></i>开始校准</span><i data-icon="right"></i></button>
+          <button class="secondary scope-entry" type="button" id="scope-entry" data-open-optics><i data-icon="aim"></i>只测第三人称开镜灵敏度</button>
+          <button class="quiet recoil-entry" type="button" id="recoil-entry" data-open-recoil>在 PUBG 训练场校正压枪手感 <i data-icon="right"></i></button>
+        </form>
+        <aside class="flow-col"><section class="panel flow-panel">
+          <div class="panel-title"><span class="panel-icon"><i data-icon="list"></i></span><h2>测试流程</h2></div>
+          <ol class="flow-list">
+            <li><span class="step-number">01</span><div><div class="step-title"><h3>视觉反应</h3><span>5 次</span></div><p>圆环亮起时点击，测量反应时间。</p></div><i data-icon="pulse"></i></li>
+            <li><span class="step-number">02</span><div><div class="step-title"><h3>点选定位</h3><span>18 个</span></div><p>移动准星点中目标，比较速度和精度。</p></div><i data-icon="aim"></i></li>
+            <li><span class="step-number">03</span><div><div class="step-title"><h3>移动跟踪</h3><span>3 轮</span></div><p>跟随移动圆点，测量准星停留时间。</p></div><i data-icon="track"></i></li>
+          </ol>
+          <div class="flow-foot"><i data-icon="chart"></i><span>完成后生成个人灵敏度报告</span></div>
+        </section>
+        <button class="library-link" data-nav="library"><span class="library-icon"><i data-icon="layers"></i></span><span><strong>游戏参数库</strong><small>查看倍镜、配件与设置项对照</small></span><i data-icon="smallright"></i></button>
+        </aside>
+      </div>
+    </section>
+    <section id="library" class="page" hidden></section>
+    <section id="optics" class="page" hidden></section>
+    <section id="history" class="page" hidden></section>
+    <section id="report" class="page" hidden></section>
+    <section id="lab" class="page" hidden>
+      <div class="lab-top"><div><div class="kicker" id="lab-kicker"></div><h1 id="lab-title"></h1></div>
+        <button type="button" class="secondary" id="exit-lab"><i data-icon="close"></i>结束本轮</button></div>
+      <div class="lab-steps" id="lab-steps"></div>
+      <div class="arena-card">
+        <div class="arena-head"><strong id="lab-status" aria-live="polite"></strong><span id="lab-counter" class="mono"></span></div>
+        <div class="arena" id="arena"><canvas id="field" aria-label="鼠标校准测试区"></canvas>
+          <div class="arena-overlay" id="arena-overlay"></div>
+        </div>
+        <div class="arena-foot"><span id="lab-hint"></span><button id="pause-lab" class="quiet"><i data-icon="pause"></i>暂停</button></div>
+      </div>
+    </section>
+    <noscript><p>请开启浏览器 JavaScript 以运行鼠标测试。</p></noscript>
+  </main>
+  <footer class="footer container"><span id="storage-note"><i data-icon="lock"></i>记录仅保存在此浏览器</span><button class="quiet" data-guide="sources">校准方法与资料<i data-icon="ext"></i></button></footer>
+  <dialog id="modal" aria-labelledby="modal-title"><div class="dialog-head"><h2 id="modal-title"></h2><button class="icon-btn" id="modal-close" aria-label="关闭"><i data-icon="close"></i></button></div><div id="modal-body" class="dialog-body"></div></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script>/*MODEL*/</script><script>/*LAB*/</script><script>/*APP*/</script><script>/*OPTICS*/</script><script>/*FEEDBACK*/</script>
+</body></html>
